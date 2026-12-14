@@ -1,178 +1,363 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Phaos Consulting Group delivers medical software, healthcare technology and digital solutions.">
-<title>Phaos Consulting Group | Healthcare Technology</title>
-<style>
-:root {
-  --navy: #101c2b;
-  --navy-light: #192b40;
-  --gold: #b9975b;
-  --white: #ffffff;
-  --light: #f5f6f7;
-  --text: #354253;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: Arial, Helvetica, sans-serif; color: var(--text); line-height: 1.7; }
-a { text-decoration: none; color: inherit; }
-header {
-  background: var(--navy);
-  padding: 20px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.logo { color: white; font-size: 23px; font-weight: 700; letter-spacing: 1px; }
-.logo span { color: var(--gold); }
-.logo small { display: block; font-size: 10px; letter-spacing: 4px; color: #d8dce2; font-weight: 400; }
-nav { display: flex; gap: 25px; flex-wrap: wrap; }
-nav a { color: white; font-size: 13px; }
-nav a:hover { color: var(--gold); }
-.hero {
-  background: linear-gradient(120deg, #101c2b, #243a52);
-  color: white;
-  padding: 115px 8%;
-  min-height: 510px;
-  display: flex;
-  align-items: center;
-}
-.hero-content { max-width: 760px; }
-.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
-h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.12; margin: 22px 0; }
-.hero p { color: #d3dbe4; max-width: 620px; font-size: 17px; }
-.button {
-  display: inline-block; margin-top: 30px; padding: 13px 25px;
-  background: var(--gold); color: var(--navy); font-weight: bold;
-  border-radius: 3px; font-size: 13px;
-}
-.button:hover { background: white; }
-section { padding: 85px 8%; }
-.section-heading { max-width: 720px; margin-bottom: 40px; }
-h2 { color: var(--navy); font-size: 34px; line-height: 1.25; margin: 12px 0 18px; }
-.section-heading p { color: #657181; }
-.about { background: white; }
-.services { background: var(--light); }
-.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
-.service-card {
-  background: white; padding: 30px; border-bottom: 3px solid var(--gold);
-  box-shadow: 0 8px 25px rgba(16,28,43,.05);
-}
-.service-card h3 { color: var(--navy); margin-bottom: 12px; font-size: 19px; }
-.service-card p { color: #657181; font-size: 14px; }
-.projects { background: white; }
-.project-panel { background: var(--navy); color: white; padding: 40px; max-width: 850px; }
-.project-panel h3 { color: var(--gold); font-size: 23px; margin-bottom: 15px; }
-.project-panel p { color: #d3dbe4; }
-.contact { background: var(--light); }
-.contact-panel { background: var(--navy); padding: 45px; color: white; }
-.contact-panel h2 { color: white; }
-.contact-panel p { color: #d3dbe4; }
-.contact-panel a:not(.button) { color: var(--gold); }
-footer {
-  background: #0b1420; color: #aeb8c4; padding: 28px 8%;
-  display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
-  font-size: 12px;
-}
-@media(max-width:650px) {
-  header { justify-content: center; text-align: center; }
-  nav { justify-content: center; gap: 15px; }
-  .hero { padding: 80px 7%; }
-  section { padding: 65px 7%; }
-  .contact-panel { padding: 28px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phaos Consulting Group helps healthcare providers connect their radiology, imaging and clinical workflows through practical medical software solutions.">
+  <meta name="theme-color" content="#07111f">
+  <title>Phaos Consulting Group | Medical Software & Healthcare Technology</title>
+  <style>
+    :root {
+      --navy: #07111f;
+      --navy-2: #0b1a2c;
+      --panel: #102238;
+      --panel-2: #132b43;
+      --blue: #27b9e8;
+      --blue-soft: #83ddf5;
+      --gold: #c98a3b;
+      --gold-light: #e8b66e;
+      --white: #f4f7fb;
+      --muted: #a9b8c8;
+      --line: rgba(170, 198, 220, .16);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--navy);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topline { height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 17, 31, .91);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; width: 230px; flex: 0 0 auto; }
+    .brand img { width: 100%; max-height: 66px; object-fit: contain; }
+    nav { display: flex; align-items: center; gap: 30px; color: #d4deea; font-size: .92rem; }
+    nav a:hover { color: var(--blue-soft); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 5px; padding: 12px 20px; font-weight: 700; font-size: .9rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-cta, .button.primary { color: #061321; background: linear-gradient(110deg, var(--blue-soft), var(--blue)); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: white; padding: 9px 12px; border-radius: 5px; }
+    .hero {
+      position: relative; overflow: hidden; padding: 112px 0 104px;
+      background:
+        radial-gradient(ellipse at 82% 40%, rgba(39,185,232,.16), transparent 34%),
+        radial-gradient(ellipse at 15% 90%, rgba(201,138,59,.12), transparent 32%),
+        linear-gradient(135deg, #07111f 0%, #0a1b2d 58%, #0b2034 100%);
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -160px;
+      border: 1px solid rgba(131,221,245,.13); border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(131,221,245,.025), 0 0 0 100px rgba(131,221,245,.02);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 60px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--blue-soft); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 5.3vw, 4.7rem); line-height: 1.08; letter-spacing: -.045em; margin: 20px 0 24px; max-width: 720px; }
+    h1 span { color: var(--gold-light); }
+    .hero-copy { max-width: 610px; color: #bdcad8; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+    .button.secondary { border: 1px solid rgba(131,221,245,.45); color: var(--blue-soft); }
+    .hero-note { margin-top: 34px; color: #8195aa; font-size: .82rem; }
+    .hero-visual {
+      min-height: 390px; display: flex; align-items: center; justify-content: center; position: relative;
+      border: 1px solid rgba(131,221,245,.17); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(20,49,74,.8), rgba(7,17,31,.4));
+      box-shadow: 0 30px 90px rgba(0,0,0,.22);
+    }
+    .hero-visual:before, .hero-visual:after { content: ""; position: absolute; border: 1px solid rgba(201,138,59,.2); border-radius: 50%; }
+    .hero-visual:before { width: 280px; height: 280px; }
+    .hero-visual:after { width: 340px; height: 340px; border-color: rgba(39,185,232,.12); }
+    .hero-symbol { width: 235px; height: 330px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 14px 32px rgba(0,0,0,.28)); }
+    section { padding: 92px 0; }
+    .section-head { max-width: 720px; margin-bottom: 42px; }
+    .section-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; margin: 12px 0 16px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.04rem; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .about-mark { padding: 34px; border-radius: 12px; background: linear-gradient(145deg, #10263c, #0a1727); border: 1px solid var(--line); }
+    .about-mark img { width: 100%; max-height: 300px; object-fit: contain; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .about-copy strong { color: var(--white); }
+    .services { background: #0a1929; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      padding: 30px; min-height: 255px; border-radius: 10px;
+      background: linear-gradient(150deg, rgba(19,43,67,.92), rgba(12,29,47,.9));
+      border: 1px solid var(--line);
+    }
+    .service-icon { width: 45px; height: 45px; border-radius: 9px; display: grid; place-items: center; color: var(--blue-soft); background: rgba(39,185,232,.11); font-size: 1.35rem; margin-bottom: 24px; }
+    .service-card h3 { font-size: 1.18rem; margin: 0 0 12px; }
+    .service-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .partner {
+      padding: 34px; border: 1px solid var(--line); border-radius: 10px;
+      background: linear-gradient(145deg, rgba(16,34,56,.95), rgba(9,24,40,.95));
+    }
+    .partner-tag { color: var(--gold-light); text-transform: uppercase; letter-spacing: .16em; font-size: .7rem; font-weight: 800; }
+    .partner h3 { font-size: 1.7rem; margin: 10px 0; }
+    .partner p { color: var(--muted); margin: 0; }
+    .partner-line { width: 48px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--gold)); margin: 22px 0; }
+    .approach { background: linear-gradient(110deg, #10253a, #0a1929); }
+    .approach-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { border-top: 1px solid rgba(131,221,245,.32); padding-top: 20px; }
+    .step-num { color: var(--gold-light); font-size: .78rem; letter-spacing: .16em; font-weight: 800; }
+    .step h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+    .step p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .contact-copy p { color: var(--muted); }
+    .contact-detail { margin-top: 28px; color: var(--blue-soft); font-weight: 650; }
+    form { display: grid; gap: 15px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    label { display: block; color: #dce6f0; font-size: .82rem; margin-bottom: 7px; }
+    input, textarea {
+      width: 100%; border: 1px solid rgba(170,198,220,.22); border-radius: 5px;
+      background: #0d2033; color: white; padding: 14px 15px; font: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(39,185,232,.1); }
+    textarea { min-height: 145px; resize: vertical; }
+    .form-note { color: #8297ab; font-size: .78rem; margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; background: #050d17; color: #8294a7; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: #dce5ee; letter-spacing: .08em; font-weight: 800; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero { padding: 78px 0; }
+      .hero-visual { min-height: 300px; }
+      .hero-symbol { height: 255px; width: 190px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      nav { gap: 16px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 72px; }
+      .brand { width: 190px; }
+      .menu-toggle { display: block; }
+      nav { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 24px 24px; background: #081626; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+      nav.open { display: flex; }
+      nav a { padding: 7px 0; }
+      .nav-cta { text-align: center; }
+      h1 { font-size: 2.65rem; }
+      section { padding: 70px 0; }
+      .cards, .partners-grid, .approach-row, .form-row { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Phaos Consulting Group home">
+        <img src="assets/phaos-logo.png" alt="Phaos Consulting Group">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#partners">Our Partners</a>
+        <a href="#approach">Our Approach</a>
+        <a class="nav-cta" href="#contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <a class="logo" href="#home">PHAOS<span>.</span><small>CONSULTING GROUP</small></a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About Us</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Medical software · Healthcare technology</div>
+          <h1>Technology that helps healthcare <span>work better.</span></h1>
+          <p class="hero-copy">Phaos Consulting Group helps healthcare providers make better use of medical software, imaging technology and connected clinical workflows. We bring the right systems together to support more efficient, accessible and coordinated care.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Talk to our team</a>
+            <a class="button secondary" href="#services">Explore our services</a>
+          </div>
+          <p class="hero-note">Practical technology solutions for modern healthcare environments.</p>
+        </div>
+        <div class="hero-visual" aria-label="Phaos brand symbol">
+          <img class="hero-symbol" src="assets/phaos-symbol.png" alt="Phaos blue and gold symbol">
+        </div>
+      </div>
+    </section>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Healthcare Technology & Consulting</div>
-    <h1>Technology that moves healthcare forward.</h1>
-    <p>Phaos Consulting Group helps healthcare organisations adopt practical technology solutions that improve access to information, support clinical workflows and connect people with better tools.</p>
-    <a class="button" href="#services">Explore Our Services</a>
-  </div>
-</section>
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-mark">
+          <img src="assets/phaos-symbol.png" alt="Phaos symbol">
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">About Phaos</div>
+          <div class="section-head">
+            <h2>Healthcare technology, made practical.</h2>
+          </div>
+          <p>Phaos Consulting Group is a South African healthcare technology company focused on medical software and the systems that support modern diagnostic services.</p>
+          <p>We work with established technology partners to help healthcare organisations select, implement and connect solutions that fit the way their teams operate. Our focus is straightforward: understand the workflow, identify the right tools and help make the technology work together.</p>
+          <p><strong>From medical imaging to connected systems,</strong> we aim to make complex technology easier to adopt and use.</p>
+        </div>
+      </div>
+    </section>
 
-<section class="about" id="about">
-  <div class="section-heading">
-    <div class="eyebrow">About Phaos</div>
-    <h2>Practical technology. Meaningful progress.</h2>
-    <p>Phaos Consulting Group is a South African technology company focused on medical software and healthcare solutions. We work to connect healthcare providers with reliable systems that support the way modern medical practices operate.</p>
-    <p style="margin-top:15px">Our approach is straightforward: understand the challenge, identify the right technology and help make implementation practical.</p>
-  </div>
-</section>
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What we do</div>
+          <h2>Medical software and integration services.</h2>
+          <p>We help healthcare providers bring dependable software into their day-to-day operations, with solutions shaped around their clinical and administrative needs.</p>
+        </div>
+        <div class="cards">
+          <article class="service-card">
+            <div class="service-icon">⌕</div>
+            <h3>Medical imaging solutions</h3>
+            <p>Medical image viewing and access solutions that help clinicians and radiology teams work with diagnostic images across supported devices and locations.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">▦</div>
+            <h3>PACS and imaging workflows</h3>
+            <p>Support for picture archiving and communication systems, image management and the workflows around diagnostic imaging.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Software integration</h3>
+            <p>Connecting healthcare applications and systems so information can move more effectively between the tools teams rely on.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">＋</div>
+            <h3>Healthcare technology consulting</h3>
+            <p>Practical guidance to help assess requirements, understand available options and plan technology improvements.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">◫</div>
+            <h3>Implementation support</h3>
+            <p>Assistance with solution planning, deployment coordination and getting new software into the working environment.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>Workflow improvement</h3>
+            <p>Reviewing how systems are used across a healthcare service and identifying opportunities to simplify everyday processes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="services" id="services">
-  <div class="section-heading">
-    <div class="eyebrow">What We Do</div>
-    <h2>Technology solutions for healthcare.</h2>
-    <p>We focus on software and services that help healthcare organisations improve their digital infrastructure and daily operations.</p>
-  </div>
-  <div class="service-grid">
-    <article class="service-card">
-      <h3>Medical Imaging Software</h3>
-      <p>Medical image viewing and diagnostic workflow solutions designed to support radiology teams and healthcare professionals.</p>
-    </article>
-    <article class="service-card">
-      <h3>Healthcare Data Solutions</h3>
-      <p>Tools and infrastructure that help healthcare providers manage, access and work with medical information.</p>
-    </article>
-    <article class="service-card">
-      <h3>Software Integration</h3>
-      <p>Connecting healthcare software systems and supporting smoother information flow between platforms.</p>
-    </article>
-    <article class="service-card">
-      <h3>Technology Consulting</h3>
-      <p>Practical guidance on selecting, implementing and improving technology for healthcare environments.</p>
-    </article>
-  </div>
-</section>
+    <section id="partners">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Technology partners</div>
+          <h2>Working with established healthcare platforms.</h2>
+          <p>Our partner relationships give healthcare organisations access to specialised software for medical imaging and data workflows.</p>
+        </div>
+        <div class="partners-grid">
+          <article class="partner">
+            <div class="partner-tag">Medical image viewing</div>
+            <h3>MedDream</h3>
+            <div class="partner-line"></div>
+            <p>MedDream provides medical imaging viewer technology designed to make diagnostic images accessible through supported web-based workflows. Phaos can help organisations explore and adopt MedDream as part of their imaging environment.</p>
+          </article>
+          <article class="partner">
+            <div class="partner-tag">Healthcare data solutions</div>
+            <h3>DataHive</h3>
+            <div class="partner-line"></div>
+            <p>DataHive provides healthcare data and imaging-related solutions. Phaos works with DataHive to help healthcare organisations assess how these capabilities can support their information and imaging workflows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="projects" id="projects">
-  <div class="section-heading">
-    <div class="eyebrow">Our Work</div>
-    <h2>Building better-connected healthcare.</h2>
-  </div>
-  <div class="project-panel">
-    <h3>Medical Technology Partnerships</h3>
-    <p>Phaos works with specialist technology partners, including MedDream and DataHive, to make medical imaging and healthcare data solutions accessible to healthcare providers.</p>
-  </div>
-</section>
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How we work</div>
+          <h2>A clear process, built around your needs.</h2>
+          <p>Good technology starts with understanding the people and processes that use it.</p>
+        </div>
+        <div class="approach-row">
+          <article class="step">
+            <div class="step-num">01 / UNDERSTAND</div>
+            <h3>Start with the workflow</h3>
+            <p>We learn about your environment, the challenges your team faces and what you need your systems to do.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02 / IDENTIFY</div>
+            <h3>Find the right solution</h3>
+            <p>We consider suitable software and integration options, including solutions available through our technology partners.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03 / IMPLEMENT</div>
+            <h3>Move forward with confidence</h3>
+            <p>We help coordinate the next steps towards a practical implementation that fits your organisation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="contact" id="contact">
-  <div class="contact-panel">
-    <div class="eyebrow">Get In Touch</div>
-    <h2>Let's talk about your technology needs.</h2>
-    <p>Whether you are exploring medical software, imaging solutions or a technology partnership, we'd be happy to hear from you.</p>
-    <a class="button" href="mailto:info@phaosai.org">Contact Phaos</a>
-    <p style="margin-top:22px">Email: <a href="mailto:info@phaosai.org">info@phaosai.org</a></p>
-    <p>Website: phaosai.org</p>
-  </div>
-</section>
-</main>
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Get in touch</div>
+          <div class="section-head">
+            <h2>Let's talk about your healthcare technology needs.</h2>
+            <p>Whether you're exploring medical imaging software, reviewing your current systems or planning an integration, we'd be happy to hear from you.</p>
+          </div>
+          <div class="contact-detail">daniel@phaosai.org</div>
+        </div>
+        <div>
+          <form action="https://formsubmit.co/daniel@phaosai.org" method="POST">
+            <input type="hidden" name="_subject" value="New enquiry from the Phaos website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="text" name="_honey" style="display:none">
+            <div class="form-row">
+              <div>
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" placeholder="Full name" required>
+              </div>
+              <div>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div>
+              <label for="organisation">Organisation (optional)</label>
+              <input id="organisation" name="organisation" type="text" placeholder="Company or practice">
+            </div>
+            <div>
+              <label for="message">How can we help?</label>
+              <textarea id="message" name="message" placeholder="Tell us a little about what you need..." required></textarea>
+            </div>
+            <button class="button primary" type="submit">Send enquiry</button>
+            <p class="form-note">Your details will be used to respond to your enquiry. Please do not include patient-identifiable or confidential medical information.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <span>© 2026 Phaos Consulting Group. All rights reserved.</span>
-  <span>South Africa | Healthcare Technology</span>
-</footer>
-
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">PHAOS CONSULTING GROUP</div>
+      <div>© <span id="year"></span> Phaos Consulting Group. All rights reserved.</div>
+      <div>South Africa</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => document.querySelector('nav').classList.remove('open')));
+  </script>
 </body>
 </html>
