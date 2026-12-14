@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Phaos Consulting Group delivers medical software, healthcare technology and digital solutions.">
+<title>Phaos Consulting Group | Healthcare Technology</title>
+<style>
+:root {
+  --navy: #101c2b;
+  --navy-light: #192b40;
+  --gold: #b9975b;
+  --white: #ffffff;
+  --light: #f5f6f7;
+  --text: #354253;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; color: var(--text); line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+header {
+  background: var(--navy);
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.logo { color: white; font-size: 23px; font-weight: 700; letter-spacing: 1px; }
+.logo span { color: var(--gold); }
+.logo small { display: block; font-size: 10px; letter-spacing: 4px; color: #d8dce2; font-weight: 400; }
+nav { display: flex; gap: 25px; flex-wrap: wrap; }
+nav a { color: white; font-size: 13px; }
+nav a:hover { color: var(--gold); }
+.hero {
+  background: linear-gradient(120deg, #101c2b, #243a52);
+  color: white;
+  padding: 115px 8%;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+}
+.hero-content { max-width: 760px; }
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
+h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.12; margin: 22px 0; }
+.hero p { color: #d3dbe4; max-width: 620px; font-size: 17px; }
+.button {
+  display: inline-block; margin-top: 30px; padding: 13px 25px;
+  background: var(--gold); color: var(--navy); font-weight: bold;
+  border-radius: 3px; font-size: 13px;
+}
+.button:hover { background: white; }
+section { padding: 85px 8%; }
+.section-heading { max-width: 720px; margin-bottom: 40px; }
+h2 { color: var(--navy); font-size: 34px; line-height: 1.25; margin: 12px 0 18px; }
+.section-heading p { color: #657181; }
+.about { background: white; }
+.services { background: var(--light); }
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.service-card {
+  background: white; padding: 30px; border-bottom: 3px solid var(--gold);
+  box-shadow: 0 8px 25px rgba(16,28,43,.05);
+}
+.service-card h3 { color: var(--navy); margin-bottom: 12px; font-size: 19px; }
+.service-card p { color: #657181; font-size: 14px; }
+.projects { background: white; }
+.project-panel { background: var(--navy); color: white; padding: 40px; max-width: 850px; }
+.project-panel h3 { color: var(--gold); font-size: 23px; margin-bottom: 15px; }
+.project-panel p { color: #d3dbe4; }
+.contact { background: var(--light); }
+.contact-panel { background: var(--navy); padding: 45px; color: white; }
+.contact-panel h2 { color: white; }
+.contact-panel p { color: #d3dbe4; }
+.contact-panel a:not(.button) { color: var(--gold); }
+footer {
+  background: #0b1420; color: #aeb8c4; padding: 28px 8%;
+  display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+  font-size: 12px;
+}
+@media(max-width:650px) {
+  header { justify-content: center; text-align: center; }
+  nav { justify-content: center; gap: 15px; }
+  .hero { padding: 80px 7%; }
+  section { padding: 65px 7%; }
+  .contact-panel { padding: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">PHAOS<span>.</span><small>CONSULTING GROUP</small></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Healthcare Technology & Consulting</div>
+    <h1>Technology that moves healthcare forward.</h1>
+    <p>Phaos Consulting Group helps healthcare organisations adopt practical technology solutions that improve access to information, support clinical workflows and connect people with better tools.</p>
+    <a class="button" href="#services">Explore Our Services</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-heading">
+    <div class="eyebrow">About Phaos</div>
+    <h2>Practical technology. Meaningful progress.</h2>
+    <p>Phaos Consulting Group is a South African technology company focused on medical software and healthcare solutions. We work to connect healthcare providers with reliable systems that support the way modern medical practices operate.</p>
+    <p style="margin-top:15px">Our approach is straightforward: understand the challenge, identify the right technology and help make implementation practical.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-heading">
+    <div class="eyebrow">What We Do</div>
+    <h2>Technology solutions for healthcare.</h2>
+    <p>We focus on software and services that help healthcare organisations improve their digital infrastructure and daily operations.</p>
+  </div>
+  <div class="service-grid">
+    <article class="service-card">
+      <h3>Medical Imaging Software</h3>
+      <p>Medical image viewing and diagnostic workflow solutions designed to support radiology teams and healthcare professionals.</p>
+    </article>
+    <article class="service-card">
+      <h3>Healthcare Data Solutions</h3>
+      <p>Tools and infrastructure that help healthcare providers manage, access and work with medical information.</p>
+    </article>
+    <article class="service-card">
+      <h3>Software Integration</h3>
+      <p>Connecting healthcare software systems and supporting smoother information flow between platforms.</p>
+    </article>
+    <article class="service-card">
+      <h3>Technology Consulting</h3>
+      <p>Practical guidance on selecting, implementing and improving technology for healthcare environments.</p>
+    </article>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-heading">
+    <div class="eyebrow">Our Work</div>
+    <h2>Building better-connected healthcare.</h2>
+  </div>
+  <div class="project-panel">
+    <h3>Medical Technology Partnerships</h3>
+    <p>Phaos works with specialist technology partners, including MedDream and DataHive, to make medical imaging and healthcare data solutions accessible to healthcare providers.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-panel">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Let's talk about your technology needs.</h2>
+    <p>Whether you are exploring medical software, imaging solutions or a technology partnership, we'd be happy to hear from you.</p>
+    <a class="button" href="mailto:info@phaosai.org">Contact Phaos</a>
+    <p style="margin-top:22px">Email: <a href="mailto:info@phaosai.org">info@phaosai.org</a></p>
+    <p>Website: phaosai.org</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Phaos Consulting Group. All rights reserved.</span>
+  <span>South Africa | Healthcare Technology</span>
+</footer>
+
+</body>
+</html>
