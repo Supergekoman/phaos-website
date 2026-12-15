@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Phaos Consulting Group helps healthcare providers connect their radiology, imaging and clinical workflows through practical medical software solutions.">
-  <meta name="theme-color" content="#07111f">
-  <title>Phaos Consulting Group | Medical Software &amp; Healthcare Technology</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Phaos Consulting Group helps healthcare providers connect their radiology, imaging and clinical workflows through practical medical software solutions." name="description"/>
+<meta content="#07111f" name="theme-color"/>
+<title>Home | Phaos Consulting Group</title>
+<style>
     :root {
       --navy: #07111f;
       --navy-2: #0b1a2c;
@@ -156,208 +157,76 @@
       .service-card { min-height: auto; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
-  </style>
+  
+    #partners { border-top: 1px solid rgba(201,138,59,.45); background: #0a1929; }
+    .partner-logos { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-top: 36px; }
+    .partner-logo { min-width: 0; height: 120px; padding: 20px; display: flex; align-items: center; justify-content: center; background: #102238; border: 1px solid var(--line); border-radius: 8px; }
+    .partner-logo.light { background: #fff; }
+    .partner-logo img { width: 100%; height: 80px; object-fit: contain; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { width: 32px; height: 44px; object-fit: contain; }
+    section[id] { scroll-margin-top: 90px; }
+    @media(max-width: 620px) { .partner-logos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .partner-logo { padding: 12px; height: 100px; } }
+      .hero-radiology { min-height: 0; overflow: hidden; aspect-ratio: 1 / 1; }
+    .hero-radiology::before, .hero-radiology::after { display: none; }
+    .radiology-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+  
+ nav a[aria-current="page"] { color: var(--gold-light); } nav a.nav-cta[aria-current="page"] { color:#061321; outline:2px solid var(--gold-light); } @media(max-width:850px) and (min-width:621px){.brand{width:200px}.nav{gap:12px}nav{gap:12px}}
+</style>
+<link href="assets/Phaos%20Symbol.png" rel="icon" type="image/png"/>
 </head>
 <body>
-  <div class="topline"></div>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Phaos Consulting Group home">
-  <img src="assets/phaos-logo.png" alt="Phaos Consulting Group">
+<div class="topline"></div>
+<header>
+<div class="container nav" style="height: 110px;">
+<a aria-label="Phaos Consulting Group home" class="brand" href="index-backup.html.html" style="font-size: 16px;">
+  <img alt="Phaos Consulting Group" src="assets/Phaos%20Logo.png" style="transform: scale(1.25); transform-origin: center;"/>
 </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#partners">Our Partners</a>
-        <a href="#approach">Our Approach</a>
-        <a class="nav-cta" href="#contact">Contact us</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Medical software · Healthcare technology</div>
-          <h1>Technology that helps healthcare <span>work better.</span></h1>
-          <p class="hero-copy">Phaos Consulting Group helps healthcare providers make better use of medical software, imaging technology and connected clinical workflows. We bring the right systems together to support more efficient, accessible and coordinated care.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#contact">Talk to our team</a>
-            <a class="button secondary" href="#services">Explore our services</a>
-          </div>
-          <p class="hero-note">Practical technology solutions for modern healthcare environments.</p>
-        </div>
-        <div class="hero-visual" aria-label="Phaos brand symbol">
-          <img class="hero-symbol" src="assets/phaos-symbol.png" alt="Phaos blue and gold symbol">
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container about-grid">
-        <div class="about-mark">
-          <img src="assets/phaos-symbol.png" alt="Phaos symbol">
-        </div>
-        <div class="about-copy">
-          <div class="eyebrow">About Phaos</div>
-          <div class="section-head">
-            <h2>Healthcare technology, made practical.</h2>
-          </div>
-          <p>Phaos Consulting Group is a South African healthcare technology company focused on medical software and the systems that support modern diagnostic services.</p>
-          <p>We work with established technology partners to help healthcare organisations select, implement and connect solutions that fit the way their teams operate. Our focus is straightforward: understand the workflow, identify the right tools and help make the technology work together.</p>
-          <p><strong>From medical imaging to connected systems,</strong> we aim to make complex technology easier to adopt and use.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">What we do</div>
-          <h2>Medical software and integration services.</h2>
-          <p>We help healthcare providers bring dependable software into their day-to-day operations, with solutions shaped around their clinical and administrative needs.</p>
-        </div>
-        <div class="cards">
-          <article class="service-card">
-            <div class="service-icon">⌕</div>
-            <h3>Medical imaging solutions</h3>
-            <p>Medical image viewing and access solutions that help clinicians and radiology teams work with diagnostic images across supported devices and locations.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">▦</div>
-            <h3>PACS and imaging workflows</h3>
-            <p>Support for picture archiving and communication systems, image management and the workflows around diagnostic imaging.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">⌘</div>
-            <h3>Software integration</h3>
-            <p>Connecting healthcare applications and systems so information can move more effectively between the tools teams rely on.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">＋</div>
-            <h3>Healthcare technology consulting</h3>
-            <p>Practical guidance to help assess requirements, understand available options and plan technology improvements.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">◫</div>
-            <h3>Implementation support</h3>
-            <p>Assistance with solution planning, deployment coordination and getting new software into the working environment.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon">◎</div>
-            <h3>Workflow improvement</h3>
-            <p>Reviewing how systems are used across a healthcare service and identifying opportunities to simplify everyday processes.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="partners">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Technology partners</div>
-          <h2>Working with established healthcare platforms.</h2>
-          <p>Our partner relationships give healthcare organisations access to specialised software for medical imaging and data workflows.</p>
-        </div>
-        <div class="partners-grid">
-          <article class="partner">
-            <div class="partner-tag">Medical image viewing</div>
-            <h3>MedDream</h3>
-            <div class="partner-line"></div>
-            <p>MedDream provides medical imaging viewer technology designed to make diagnostic images accessible through supported web-based workflows. Phaos can help organisations explore and adopt MedDream as part of their imaging environment.</p>
-          </article>
-          <article class="partner">
-            <div class="partner-tag">Healthcare data solutions</div>
-            <h3>DataHive</h3>
-            <div class="partner-line"></div>
-            <p>DataHive provides healthcare data and imaging-related solutions. Phaos works with DataHive to help healthcare organisations assess how these capabilities can support their information and imaging workflows.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="approach" id="approach">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">How we work</div>
-          <h2>A clear process, built around your needs.</h2>
-          <p>Good technology starts with understanding the people and processes that use it.</p>
-        </div>
-        <div class="approach-row">
-          <article class="step">
-            <div class="step-num">01 / UNDERSTAND</div>
-            <h3>Start with the workflow</h3>
-            <p>We learn about your environment, the challenges your team faces and what you need your systems to do.</p>
-          </article>
-          <article class="step">
-            <div class="step-num">02 / IDENTIFY</div>
-            <h3>Find the right solution</h3>
-            <p>We consider suitable software and integration options, including solutions available through our technology partners.</p>
-          </article>
-          <article class="step">
-            <div class="step-num">03 / IMPLEMENT</div>
-            <h3>Move forward with confidence</h3>
-            <p>We help coordinate the next steps towards a practical implementation that fits your organisation.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy">
-          <div class="eyebrow">Get in touch</div>
-          <div class="section-head">
-            <h2>Let's talk about your healthcare technology needs.</h2>
-            <p>Whether you're exploring medical imaging software, reviewing your current systems or planning an integration, we'd be happy to hear from you.</p>
-          </div>
-          <div class="contact-detail">daniel@phaosai.org</div>
-        </div>
-        <div>
-          <form action="https://formsubmit.co/daniel@phaosai.org" method="POST">
-            <input type="hidden" name="_subject" value="New enquiry from the Phaos website">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="true">
-            <input type="text" name="_honey" style="display:none">
-            <div class="form-row">
-              <div>
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" placeholder="Full name" required="">
-              </div>
-              <div>
-                <label for="email">Email address</label>
-                <input id="email" name="email" type="email" placeholder="you@company.com" required="">
-              </div>
-            </div>
-            <div>
-              <label for="organisation">Organisation (optional)</label>
-              <input id="organisation" name="organisation" type="text" placeholder="Company or practice">
-            </div>
-            <div>
-              <label for="message">How can we help?</label>
-              <textarea id="message" name="message" placeholder="Tell us a little about what you need..." required=""></textarea>
-            </div>
-            <button class="button primary" type="submit">Send enquiry</button>
-            <p class="form-note">Your details will be used to respond to your enquiry. Please do not include patient-identifiable or confidential medical information.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">PHAOS CONSULTING GROUP</div>
-      <div>© <span id="year"></span> Phaos Consulting Group. All rights reserved.</div>
-      <div>South Africa</div>
-    </div>
-  </footer>
-  <script>
+<button aria-label="Open navigation" class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" type="button">Menu</button>
+<nav><a aria-current="page" href="index-backup.html.html">Home</a><a href="projects.html">Projects</a><a href="partners.html">Our Partners</a><a class="nav-cta" href="contact.html">Contact Us</a></nav>
+</div>
+</header>
+<main><section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">Medical software · Healthcare technology</div>
+<h1>Technology that helps healthcare <span>work better.</span></h1>
+<p class="hero-copy">Phaos Consulting Group helps healthcare providers make better use of medical software, imaging technology and connected clinical workflows. We bring the right systems together to support more efficient, accessible and coordinated care.</p>
+<div class="hero-actions">
+<a class="button primary" href="contact.html">Talk to our team</a>
+<a class="button secondary" href="projects.html">Explore our projects</a>
+</div>
+<p class="hero-note">Practical technology solutions for modern healthcare environments.</p>
+</div>
+<div class="hero-visual hero-radiology">
+<img alt="Radiology and medical imaging artwork" class="radiology-image" fetchpriority="high" height="1160" src="assets/radiology-hero.png" width="1160"/>
+</div>
+</div>
+</section><section id="about">
+<div class="container about-grid">
+<div class="about-mark">
+<img alt="Phaos symbol" src="assets/Phaos%20Symbol.png"/>
+</div>
+<div class="about-copy">
+<div class="eyebrow">About Phaos</div>
+<div class="section-head">
+<h2>Healthcare technology, made practical.</h2>
+</div>
+<p>Phaos Consulting Group is a South African healthcare technology company focused on medical software and the systems that support modern diagnostic services.</p>
+<p>We work with established technology partners to help healthcare organisations select, implement and connect solutions that fit the way their teams operate. Our focus is straightforward: understand the workflow, identify the right tools and help make the technology work together.</p>
+<p><strong>From medical imaging to connected systems,</strong> we aim to make complex technology easier to adopt and use.</p>
+</div>
+</div>
+</section></main>
+<footer>
+<div class="container footer-inner">
+<div class="footer-brand"><img alt="" loading="lazy" src="assets/Phaos%20Symbol.png"/>PHAOS CONSULTING GROUP</div>
+<div>© <span id="year"></span> Phaos Consulting Group. All rights reserved.</div>
+<div>South Africa</div>
+</div>
+</footer>
+<script>
     document.getElementById('year').textContent = new Date().getFullYear();
     document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => document.querySelector('nav').classList.remove('open')));
   </script>
-
-
 </body></html>
