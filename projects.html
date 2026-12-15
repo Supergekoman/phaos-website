@@ -174,18 +174,38 @@
  nav a[aria-current="page"] { color: var(--gold-light); } nav a.nav-cta[aria-current="page"] { color:#061321; outline:2px solid var(--gold-light); } @media(max-width:850px) and (min-width:621px){.brand{width:200px}.nav{gap:12px}nav{gap:12px}}
 
 .hero{padding:90px 0;}.brand img{transform:scale(1.25)}.galaxy{display:grid;place-items:center;min-width:0;position:relative}.galaxy img{width:100%;aspect-ratio:1;object-fit:contain;animation:spin 45s linear infinite;mask-image:radial-gradient(circle closest-side,#000 0%,#000 76%,#000c 88%,transparent 100%)}@keyframes spin{to{transform:rotate(-360deg)}}.chapter{color:var(--gold-light);font-size:.75rem;letter-spacing:.2em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.stat{border-top:1px solid var(--gold);padding:24px 0}.stat strong{display:block;font-size:clamp(2.3rem,5vw,4rem);color:var(--gold-light);line-height:1.2}.stat p{color:var(--muted)}.workflow{background:radial-gradient(ellipse at 80% 40%,#14344a,#081626 65%);border-block:1px solid var(--line)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tabs button,.controls button{font:inherit;color:var(--white);background:#102238;border:1px solid var(--line);border-radius:6px;padding:10px 15px;cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--gold-light);color:var(--gold-light);background:#243044}.slide{min-height:290px;padding:clamp(24px,5vw,60px);border:1px solid var(--line);border-radius:16px;background:#0a1929;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.slide[hidden]{display:none}.slide h3{font-size:clamp(1.8rem,4vw,3rem);margin:10px 0}.slide p{color:var(--muted)}.diagram{height:180px;position:relative;display:grid;place-items:center}.orb{width:100px;height:100px;border:1px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:2rem;box-shadow:0 0 35px #27b9e833;position:relative}.orb:before,.orb:after{content:'';position:absolute;inset:-20px;border:1px dashed #83ddf566;border-radius:50%;animation:spin 12s linear infinite}.orb:after{inset:-38px;border-color:#c98a3b55;animation-direction:reverse}.controls{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}.track{height:3px;background:#ffffff18;margin-top:20px}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .4s}.cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.cycle article{position:relative;padding:28px;border:1px solid var(--line);border-radius:12px;background:#102238}.cycle article:after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:flow 4s infinite;animation-delay:var(--delay)}@keyframes flow{0%,100%{opacity:.15}50%{opacity:1}}.cycle p,.loop-note{color:var(--muted)}.loop-note{border-left:2px solid var(--gold);padding:16px 24px;margin-top:28px}.road{background:#0a1929}.closing{text-align:center;background:radial-gradient(ellipse,#173449,#07111f 70%)}.closing h2{font-size:clamp(2rem,4vw,3.5rem)}.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}.js .reveal.visible{opacity:1;transform:none}#reading{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:99;width:0}button:focus-visible,a:focus-visible{outline:2px solid var(--blue-soft);outline-offset:4px}@media(max-width:700px){.stats,.cycle,.slide{grid-template-columns:1fr}.slide{gap:12px}.diagram{height:155px}.hero{padding:60px 0}.tabs button{padding:8px 10px}.brand img{transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+/* Unified Phaos navigation — identical on every page. */
+header { position: sticky; top: 0; z-index: 20; background: rgba(7,17,31,.91); backdrop-filter: blur(16px); border-bottom: 0; }
+header .nav { width: min(1160px, calc(100% - 44px)); height: 120px !important; min-height: 120px; max-height: 120px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+header .brand { display: flex; align-items: center; width: 375px; height: 100%; min-width: 0; flex: 0 1 375px; }
+header .brand img { display: block; width: 100%; height: 102.5px; max-height: 102.5px; object-fit: contain; object-position: center; transform: none !important; }
+header nav { display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+header .menu-toggle { display: none; flex-shrink: 0; font: inherit; }
+header #reading, header .scroll-progress { position: absolute; bottom: -3px; left: 0; height: 3px; background: linear-gradient(90deg,var(--blue),var(--gold-light)); pointer-events: none; z-index: 21; }
+section[id], .profile[id] { scroll-margin-top: 135px; }
+@media (max-width: 900px) {
+  header .nav { width: min(1160px, calc(100% - 32px)); gap: 16px; }
+  header .brand { width: min(260px, 68%); flex: 0 1 260px; }
+  header .brand img { height: 92px; max-height: 92px; }
+  header .menu-toggle { display: block; }
+  header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 20px 24px 24px; background: #081626; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; max-height: calc(100vh - 120px); overflow-y: auto; }
+  header nav.open { display: flex; }
+  header nav a { padding: 7px 0; }
+  header nav .nav-cta { padding: 12px 20px; text-align: center; }
+}
 </style>
 <link href="assets/Phaos%20Symbol.png" rel="icon" type="image/png"/>
 </head>
 <body>
 <div class="topline"></div>
 <header>
-<div class="container nav" style="height: 120px;">
-<a aria-label="Phaos Consulting Group home" class="brand" href="index-backup.html.html">
+<div class="container nav">
+<a aria-label="Phaos Consulting Group home" class="brand" href="index.html">
 <img alt="Phaos Consulting Group" src="assets/Phaos%20Logo.png"/>
 </a>
 <button aria-label="Open navigation" class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" type="button">Menu</button>
-<nav><a href="index-backup.html.html">Home</a><a aria-current="page" href="projects.html">Projects</a><a href="partners.html">Our Partners</a><a class="nav-cta" href="contact.html">Contact Us</a></nav>
+<nav><a href="index.html">Home</a><a aria-current="page" href="projects.html">Projects</a><a href="partners.html">Our Partners</a><a class="nav-cta" href="contact.html">Contact Us</a></nav>
 </div>
 <div id="reading" aria-hidden="true"></div></header>
 <main><section class="hero"><div class="container hero-grid"><div><div class="eyebrow">RADiant by Phaos · In development</div><img alt="RADiant" src="assets/radiant%20logo.png" style="width:100%;max-width:390px;margin:24px 0"/><h1>Bringing medical <span>intelligence to light.</span></h1><p class="hero-copy">Building a decentralised AI platform for radiology pre-screening, starting in Africa.</p><div class="hero-actions"><a class="button primary" href="#workflow">Explore how it works</a><a class="button secondary" href="contact.html">Discuss RADiant</a></div></div><div class="galaxy"><img src="assets/radiant-galaxy.png" alt="Rotating RADiant galaxy symbol"/></div></div></section>
