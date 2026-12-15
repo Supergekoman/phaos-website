@@ -97,6 +97,14 @@ footer {
         margin: 5px 0;
     }
 }
+
+.countdown { display:flex; justify-content:center; gap:12px; margin:22px auto 0; }
+.countdown-unit { width:110px; padding:14px 6px; border:1px solid #a17b48; border-radius:8px; background:rgba(8,21,37,.65); }
+.countdown-unit strong { display:block; font-size:clamp(28px,5vw,44px); color:#e5bd80; font-variant-numeric:tabular-nums; }
+.countdown-unit span { font-size:10px; letter-spacing:2px; color:#b8c5d6; }
+.launch-note { margin:12px 0 0; font-size:13px; color:#b8c5d6; }
+@media(max-width:600px) { .countdown {gap:8px;} .countdown-unit {width:90px;} }
+
 </style>
 </head>
 
@@ -119,6 +127,13 @@ footer {
         WEBSITE COMING SOON
     </div>
 
+    <div class="countdown" role="timer" aria-label="Time until website launch">
+        <div class="countdown-unit"><strong id="hours">--</strong><span>HOURS</span></div>
+        <div class="countdown-unit"><strong id="minutes">--</strong><span>MINUTES</span></div>
+        <div class="countdown-unit"><strong id="seconds">--</strong><span>SECONDS</span></div>
+    </div>
+    <p class="launch-note" id="launch-note">Launching 15 December 2026 · 19:00 SAST</p>
+
     <div class="contact">
         For enquiries, contact us:<br>
 
@@ -137,5 +152,24 @@ footer {
 
 </div>
 
+<script>
+(function () {
+    const launch = Date.parse('2026-12-15T19:00:00+02:00');
+    function updateCountdown() {
+        const remaining = Math.max(0, Math.ceil((launch - Date.now()) / 1000));
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('hours').textContent = pad(Math.floor(remaining / 3600));
+        document.getElementById('minutes').textContent = pad(Math.floor(remaining / 60) % 60);
+        document.getElementById('seconds').textContent = pad(remaining % 60);
+        if (remaining === 0) document.getElementById('launch-note').textContent = 'Launching shortly';
+        return remaining;
+    }
+    if (updateCountdown() > 0) {
+        const timer = setInterval(function () {
+            if (updateCountdown() === 0) clearInterval(timer);
+        }, 1000);
+    }
+})();
+</script>
 </body>
 </html>
