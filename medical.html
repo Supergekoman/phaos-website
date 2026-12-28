@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Explore SoluMed practice management and RIS, DataHive imaging services and archives, and MedDream DICOM viewing and PACS through Phaos Consulting Group." name="description"/>
+<meta content="#07111f" name="theme-color"/>
+<title>Medical Solutions | Phaos Consulting Group</title>
+<style>
+    :root {
+      --navy: #07111f;
+      --navy-2: #0b1a2c;
+      --panel: #102238;
+      --panel-2: #132b43;
+      --blue: #27b9e8;
+      --blue-soft: #83ddf5;
+      --gold: #c98a3b;
+      --gold-light: #e8b66e;
+      --white: #f4f7fb;
+      --muted: #a9b8c8;
+      --line: rgba(170, 198, 220, .16);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--navy);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topline { height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 17, 31, .91);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; width: 300px; flex: 0 0 auto; }
+.brand img { width: 100%; max-height: 82px; object-fit: contain; }
+    nav { display: flex; align-items: center; gap: 30px; color: #d4deea; font-size: .92rem; }
+    nav a:hover { color: var(--blue-soft); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 5px; padding: 12px 20px; font-weight: 700; font-size: .9rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-cta, .button.primary { color: #061321; background: linear-gradient(110deg, var(--blue-soft), var(--blue)); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: white; padding: 9px 12px; border-radius: 5px; }
+    .hero {
+      position: relative; overflow: hidden; padding: 112px 0 104px;
+      background:
+        radial-gradient(ellipse at 82% 40%, rgba(39,185,232,.16), transparent 34%),
+        radial-gradient(ellipse at 15% 90%, rgba(201,138,59,.12), transparent 32%),
+        linear-gradient(135deg, #07111f 0%, #0a1b2d 58%, #0b2034 100%);
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -160px;
+      border: 1px solid rgba(131,221,245,.13); border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(131,221,245,.025), 0 0 0 100px rgba(131,221,245,.02);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 60px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--blue-soft); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 5.3vw, 4.7rem); line-height: 1.08; letter-spacing: -.045em; margin: 20px 0 24px; max-width: 720px; }
+    h1 span { color: var(--gold-light); }
+    .hero-copy { max-width: 610px; color: #bdcad8; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+    .button.secondary { border: 1px solid rgba(131,221,245,.45); color: var(--blue-soft); }
+    .hero-note { margin-top: 34px; color: #8195aa; font-size: .82rem; }
+    .hero-visual {
+      min-height: 390px; display: flex; align-items: center; justify-content: center; position: relative;
+      border: 1px solid rgba(131,221,245,.17); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(20,49,74,.8), rgba(7,17,31,.4));
+      box-shadow: 0 30px 90px rgba(0,0,0,.22);
+    }
+    .hero-visual:before, .hero-visual:after { content: ""; position: absolute; border: 1px solid rgba(201,138,59,.2); border-radius: 50%; }
+    .hero-visual:before { width: 280px; height: 280px; }
+    .hero-visual:after { width: 340px; height: 340px; border-color: rgba(39,185,232,.12); }
+    .hero-symbol { width: 235px; height: 330px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 14px 32px rgba(0,0,0,.28)); }
+    section { padding: 92px 0; }
+    .section-head { max-width: 720px; margin-bottom: 42px; }
+    .section-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; margin: 12px 0 16px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.04rem; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .about-mark { padding: 34px; border-radius: 12px; background: linear-gradient(145deg, #10263c, #0a1727); border: 1px solid var(--line); }
+    .about-mark img { width: 100%; max-height: 300px; object-fit: contain; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .about-copy strong { color: var(--white); }
+    .services { background: #0a1929; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      padding: 30px; min-height: 255px; border-radius: 10px;
+      background: linear-gradient(150deg, rgba(19,43,67,.92), rgba(12,29,47,.9));
+      border: 1px solid var(--line);
+    }
+    .service-icon { width: 45px; height: 45px; border-radius: 9px; display: grid; place-items: center; color: var(--blue-soft); background: rgba(39,185,232,.11); font-size: 1.35rem; margin-bottom: 24px; }
+    .service-card h3 { font-size: 1.18rem; margin: 0 0 12px; }
+    .service-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .partner {
+      padding: 34px; border: 1px solid var(--line); border-radius: 10px;
+      background: linear-gradient(145deg, rgba(16,34,56,.95), rgba(9,24,40,.95));
+    }
+    .partner-tag { color: var(--gold-light); text-transform: uppercase; letter-spacing: .16em; font-size: .7rem; font-weight: 800; }
+    .partner h3 { font-size: 1.7rem; margin: 10px 0; }
+    .partner p { color: var(--muted); margin: 0; }
+    .partner-line { width: 48px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--gold)); margin: 22px 0; }
+    .approach { background: linear-gradient(110deg, #10253a, #0a1929); }
+    .approach-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { border-top: 1px solid rgba(131,221,245,.32); padding-top: 20px; }
+    .step-num { color: var(--gold-light); font-size: .78rem; letter-spacing: .16em; font-weight: 800; }
+    .step h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+    .step p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .contact-copy p { color: var(--muted); }
+    .contact-detail { margin-top: 28px; color: var(--blue-soft); font-weight: 650; }
+    form { display: grid; gap: 15px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    label { display: block; color: #dce6f0; font-size: .82rem; margin-bottom: 7px; }
+    input, textarea {
+      width: 100%; border: 1px solid rgba(170,198,220,.22); border-radius: 5px;
+      background: #0d2033; color: white; padding: 14px 15px; font: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(39,185,232,.1); }
+    textarea { min-height: 145px; resize: vertical; }
+    .form-note { color: #8297ab; font-size: .78rem; margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; background: #050d17; color: #8294a7; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: #dce5ee; letter-spacing: .08em; font-weight: 800; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero { padding: 78px 0; }
+      .hero-visual { min-height: 300px; }
+      .hero-symbol { height: 255px; width: 190px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      nav { gap: 16px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 72px; }
+      .brand { width: 190px; }
+      .menu-toggle { display: block; }
+      nav { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 24px 24px; background: #081626; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+      nav.open { display: flex; }
+      nav a { padding: 7px 0; }
+      .nav-cta { text-align: center; }
+      h1 { font-size: 2.65rem; }
+      section { padding: 70px 0; }
+      .cards, .partners-grid, .approach-row, .form-row { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  
+    #partners { border-top: 1px solid rgba(201,138,59,.45); background: #0a1929; }
+    .partner-logos { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-top: 36px; }
+    .partner-logo { min-width: 0; height: 120px; padding: 20px; display: flex; align-items: center; justify-content: center; background: #102238; border: 1px solid var(--line); border-radius: 8px; }
+    .partner-logo.light { background: #fff; }
+    .partner-logo img { width: 100%; height: 80px; object-fit: contain; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { width: 32px; height: 44px; object-fit: contain; }
+    section[id] { scroll-margin-top: 90px; }
+    @media(max-width: 620px) { .partner-logos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .partner-logo { padding: 12px; height: 100px; } }
+      .hero-radiology { min-height: 0; overflow: hidden; aspect-ratio: 1 / 1; }
+    .hero-radiology::before, .hero-radiology::after { display: none; }
+    .radiology-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+  
+ nav a[aria-current="page"] { color: var(--gold-light); } nav a.nav-cta[aria-current="page"] { color:#061321; outline:2px solid var(--gold-light); } @media(max-width:850px) and (min-width:621px){.brand{width:200px}.nav{gap:12px}nav{gap:12px}}
+
+.brand img{transform:scale(1.25)} #reading{height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold-light));position:absolute;bottom:-3px;left:0;pointer-events:none}.hero:after{display:none}.hero-grid{grid-template-columns:1fr 1fr;gap:40px}.ecosystem{position:relative;aspect-ratio:1.15;isolation:isolate;background:radial-gradient(ellipse,rgba(39,185,232,.09),transparent 68%)}.ecosystem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hub,.node{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);}.hub{left:50%;top:50%;width:23%;height:30%;filter:drop-shadow(0 0 22px #c98a3b55)}.hub img{height:100%;object-fit:contain}.node{width:29%;height:24%;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;cursor:pointer;gap:5px;padding:5px;border-radius:12px;transition:background .3s,border-color .3s}.node img{width:100%;height:65px;object-fit:contain;filter:drop-shadow(0 0 10px #27b9e833)}.node span{font-size:clamp(.65rem,1.3vw,.85rem)}.node:hover,.node:focus-visible,.node.active{border-color:#83ddf566;background:#102238aa;color:white}.node:nth-of-type(1){left:20%;top:20%}.node:nth-of-type(2){left:80%;top:20%}.node:nth-of-type(3){left:20%;top:80%}.node:nth-of-type(4){left:80%;top:80%}.orbit{transform-origin:250px 220px;animation:orbit 40s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}.signal{stroke-dasharray:5 95;animation:signal 4s linear infinite}@keyframes signal{to{stroke-dashoffset:-100}}.chapter{color:var(--gold-light);font-size:.75rem;letter-spacing:.2em}.profile{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;padding:45px 0;border-top:1px solid var(--line);scroll-margin-top:115px}.profile:nth-child(even) .profile-art{order:2}.profile-art{min-height:200px;display:grid;place-items:center;background:radial-gradient(ellipse,#15334b88,transparent 70%);position:relative}.profile-art img{width:70%;height:125px;object-fit:contain;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 12px 22px #0007)}@keyframes float{50%{transform:translateY(-7px)}}.profile h3{font-size:2rem;margin:8px 0}.profile p{color:var(--muted);max-width:570px}.profile:target{border-top-color:var(--gold)}.collab{background:radial-gradient(ellipse at 70% 50%,#15334b,transparent 65%),#0a1929}.collab h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;max-width:740px}.reveal.ready{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.ready.visible{opacity:1;transform:none}@media(max-width:850px){.hero-grid,.profile{grid-template-columns:1fr;gap:24px}.profile:nth-child(even) .profile-art{order:0}.ecosystem{max-width:580px;width:100%;margin:auto}.profile-art{min-height:150px}}@media(max-width:620px){.node img{height:45px}.profile-art img{height:100px}.hero{padding:65px 0}.profile{padding:28px 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal.ready{opacity:1;transform:none}}
+
+.ecosystem{aspect-ratio:500/440}.hub{width:24%;height:30%;z-index:2;display:flex;align-items:center;justify-content:center}.hub img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;filter:drop-shadow(0 0 12px #e8b66e55)}.node{z-index:3}.ecosystem svg{pointer-events:none}.orbit.reverse{animation-direction:reverse;animation-duration:27s}.wave{transform-origin:250px 220px;animation:wave 5s ease-out infinite}.wave.second{animation-delay:-2.5s}@keyframes wave{0%{transform:scale(.3);opacity:.65}85%,100%{transform:scale(2.1);opacity:0}}.link-base{stroke-dasharray:100;stroke-dashoffset:100;animation:drawlink 1.8s ease-out forwards;transition:stroke .3s,stroke-width .3s,opacity .3s}.link-group{transition:opacity .3s}.ecosystem[data-focus] .link-group{opacity:.25}.ecosystem[data-focus="datahive"] .link-group[data-link="datahive"],.ecosystem[data-focus="solumed"] .link-group[data-link="solumed"],.ecosystem[data-focus="microsoft"] .link-group[data-link="microsoft"]{opacity:1;filter:drop-shadow(0 0 5px #83ddf5)}.link-group:hover .link-base{stroke-width:2}@keyframes drawlink{to{stroke-dashoffset:0}}.network-dot{filter:drop-shadow(0 0 4px currentColor)}@media(prefers-reduced-motion:reduce){.link-base{stroke-dashoffset:0}.wave,.network-dot,.signal{display:none}}
+
+/* Mobile navigation: keep the logo inside the header and align the dropdown. */
+@media (max-width: 620px) {
+  header .nav { height: 72px !important; min-height: 72px; gap: 12px; }
+  header .brand { width: min(190px, 65%); min-width: 0; height: 100%; }
+  header .brand img { width: 100%; height: auto; max-height: 60px; object-fit: contain; transform: none; }
+  header .menu-toggle { flex-shrink: 0; }
+  header nav { top: 100%; }
+}
+
+/* Unified Phaos navigation — identical on every page. */
+header { position: sticky; top: 0; z-index: 20; background: rgba(7,17,31,.91); backdrop-filter: blur(16px); border-bottom: 0; }
+header .nav { width: min(1160px, calc(100% - 44px)); height: 120px !important; min-height: 120px; max-height: 120px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+header .brand { display: flex; align-items: center; width: 375px; height: 100%; min-width: 0; flex: 0 1 375px; }
+header .brand img { display: block; width: 100%; height: 102.5px; max-height: 102.5px; object-fit: contain; object-position: center; transform: none !important; }
+header nav { display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+header .menu-toggle { display: none; flex-shrink: 0; font: inherit; }
+header #reading, header .scroll-progress { position: absolute; bottom: -3px; left: 0; height: 3px; background: linear-gradient(90deg,var(--blue),var(--gold-light)); pointer-events: none; z-index: 21; }
+section[id], .profile[id] { scroll-margin-top: 135px; }
+@media (max-width: 900px) {
+  header .nav { width: min(1160px, calc(100% - 32px)); gap: 16px; }
+  header .brand { width: min(260px, 68%); flex: 0 1 260px; }
+  header .brand img { height: 92px; max-height: 92px; }
+  header .menu-toggle { display: block; }
+  header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 20px 24px 24px; background: #081626; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; max-height: calc(100vh - 120px); overflow-y: auto; }
+  header nav.open { display: flex; }
+  header nav a { padding: 7px 0; }
+  header nav .nav-cta { padding: 12px 20px; text-align: center; }
+}
+
+/* Reference design tokens and typography, adapted from the supplied Next.js source. */
+:root{--navy:#07111f;--navy-deep:#050d17;--navy-2:#0b1a2c;--panel:#102238;--panel-2:#132b43;--blue:#27b9e8;--blue-soft:#83ddf5;--gold:#c98a3b;--gold-light:#e8b66e;--white:#f4f7fb;--muted:#a9b8c8;--line:rgba(170,198,220,.16);--font-sans:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+html,body{background-color:var(--navy);color:var(--white)}body{font-family:var(--font-sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}button,input,textarea,select{font-family:inherit}::selection{background:#27b9e84d;color:white}
+.topline{background:linear-gradient(90deg,#27b9e8,#83ddf5,#c98a3b)}header nav{font-weight:500;gap:32px}header .nav-cta{font-size:.88rem;padding:10px 20px;border-radius:6px}header .nav-cta:hover{box-shadow:0 8px 24px #27b9e84d}header .menu-toggle{border-radius:6px} 
+main h1,main h2{font-weight:800;letter-spacing:-.035em}main h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.08;letter-spacing:-.04em}main h3{font-weight:800}main .chapter,main .section-index{font-family:var(--font-mono);font-size:.74rem;font-weight:400;letter-spacing:.2em;color:#e8b66e;text-transform:uppercase}main .eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.2em;color:#83ddf5;text-transform:uppercase}main .hero-copy{font-size:1.1rem;color:#bdcad8}main .hero-actions{gap:14px;margin-top:32px}main .button{border-radius:6px;padding:14px 24px;font-size:.92rem;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}main .button.primary{background:linear-gradient(90deg,#83ddf5,#27b9e8);color:#061321}main .button.primary:hover{box-shadow:0 12px 28px #27b9e852}main .button.secondary{border:1px solid #83ddf573;color:#83ddf5}main .button.secondary:hover{border-color:#83ddf5;background:#102238}main .section-head h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.14}main .section-head p{font-size:1.04rem;color:#a9b8c8}main section{padding-top:96px;padding-bottom:96px}main .hero{padding-top:96px;padding-bottom:96px;background:radial-gradient(ellipse at 82% 40%,rgba(39,185,232,.16),transparent 36%),radial-gradient(ellipse at 15% 90%,rgba(201,138,59,.12),transparent 34%),linear-gradient(135deg,#07111f 0%,#0a1b2d 58%,#0b2034 100%)}
+@media(max-width:1023px){main .hero-grid{grid-template-columns:1fr;gap:48px}}@media(max-width:639px){main section{padding-top:80px;padding-bottom:80px}main .hero{padding-top:64px;padding-bottom:64px}}@media(max-width:900px){header nav{gap:16px}}
+
+main .profile{padding:48px 0;gap:56px}main .profile h3{font-size:1.875rem;font-weight:800}main .profile p{font-size:1.02rem}main .profile-art{border-radius:12px;background:radial-gradient(ellipse,rgba(21,51,75,.6),transparent 72%)}main .collab h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.12}@media(max-width:850px){main .profile{gap:32px}}
+
+/* Reference typography refinements */
+body{font-synthesis:none;font-weight:400} main h1{font-weight:800;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.08;letter-spacing:-.04em} main .section-head h2{font-weight:800;font-size:clamp(2rem,3.5vw,3rem);line-height:1.14;letter-spacing:-.035em} main h3{font-weight:700} main p{font-weight:400} header nav{font-weight:500} main .button,header .nav-cta{font-weight:700}
+ .ecosystem .node[data-target="microsoft"]{left:50%;top:80%} main .profile h3{font-weight:800;font-size:1.875rem} main .collab h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.12}
+
+/* Typography and rendering refinements */
+main h1,main h2{font-synthesis:none} main .chapter,main .section-index{font-size:.72rem} main p{line-height:1.625} main .eyebrow{font-weight:800}
+
+/* Consistent header, reference typography and footer */
+header .nav{height:120px!important;min-height:120px!important;max-height:120px!important}header .brand{width:345px;flex:0 1 345px}header .brand img{height:94px;max-height:94px;transform:none!important}body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;font-weight:400;font-synthesis:none;-webkit-font-smoothing:antialiased}main h1,main h2{font-weight:800;letter-spacing:-.035em}main h3{font-weight:700}main p{font-weight:400;line-height:1.625}main .vision h2{font-weight:800;font-size:clamp(2.2rem,5vw,4.25rem);line-height:1.1;letter-spacing:-.04em}header nav{font-weight:500}
+.site-footer{padding:32px 0;background:#050d17;border-top:1px solid var(--line)}.site-footer .footer-layout{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.site-footer .footer-logo{display:block;width:240px;max-width:100%}.site-footer .footer-logo img{width:100%;height:76px;object-fit:contain}.site-footer .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-weight:500;color:#d4deea}.site-footer .footer-links a:hover{color:var(--blue-soft)}.site-footer .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--muted);font-size:.8rem}@media(max-width:900px){header .brand{width:min(240px,65%);flex:0 1 240px}header .brand img{height:84px;max-height:84px}header nav{top:100%}}@media(max-width:620px){.site-footer .footer-layout{flex-direction:column;align-items:center}.site-footer .footer-links{justify-content:center;gap:10px 14px;font-size:.78rem}.site-footer .footer-bottom{justify-content:center;text-align:center}}
+
+/* Discreet developer credit */
+.site-footer .footer-meta{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px}
+.site-footer .footer-credit{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--muted)}
+.site-footer .footer-credit::before{content:"";width:3px;height:3px;margin-right:11px;background:var(--muted);border-radius:50%;opacity:.65}
+.site-footer .footer-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.site-footer .footer-credit a:hover,.site-footer .footer-credit a:focus-visible{color:var(--gold-light);text-decoration-color:currentColor}
+.site-footer .footer-credit a:focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;border-radius:2px}
+</style>
+<link href="assets/Phaos%20Symbol.png" rel="icon" type="image/png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+<style id="datahive-rounded">
+img[src*="datahive" i] { background: #f4f5f7; border-radius: 10px; padding: 12px 20px; box-sizing: border-box; }
+</style>
+<link rel="stylesheet" href="medical.css?v=1"/><script src="medical.js?v=1" defer></script></head><body><header>
+<div class="container nav">
+<a aria-label="Phaos Consulting Group home" class="brand" href="index.html">
+<img alt="Phaos Consulting Group" src="assets/Phaos%20Logo.png"/>
+</a>
+<button aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav" class="menu-toggle" onclick="this.setAttribute('aria-expanded', document.getElementById('main-nav').classList.toggle('open'))" type="button">Menu</button>
+<nav id="main-nav"><a href="index.html">Home</a><a href="projects.html">Projects</a><a aria-current="page" href="medical.html">Medical</a><a href="partners.html">Our Partners</a><a class="nav-cta" href="contact.html">Contact Us</a></nav>
+</div>
+<div id="reading" aria-hidden="true"></div></header><main class="medical-main" id="main-content">
+<section class="hero medical-hero" id="overview">
+ <div class="container medical-hero-grid">
+  <div class="medical-intro"><div class="eyebrow">Medical solutions</div>
+   <h1>Connected healthcare.<br><span>From practice to imaging.</span></h1>
+   <p class="hero-copy">Explore proven healthcare software and medical imaging technology with Phaos. Bring practice management, radiology workflows, image storage and viewing together around the needs of your facility.</p>
+   <div class="hero-actions"><a class="button primary" href="#practice-management">Practice management <span aria-hidden="true">↘</span></a><a class="button secondary" href="#radiology">Radiology &amp; imaging <span aria-hidden="true">↘</span></a></div>
+  </div>
+  <div class="medical-network" aria-label="Healthcare solutions network">
+   <canvas class="medical-network-canvas" aria-hidden="true"></canvas>
+   <div class="medical-network-grid" aria-hidden="true"></div>
+   <div class="medical-network-center"><div class="medical-network-ring"></div><img src="assets/Phaos%20Symbol.png" alt="Phaos Consulting Group"/><span>Connected healthcare</span></div>
+   <a class="medical-node medical-node-solumed" href="#practice-management"><img src="assets/solumed.png" alt="SoluMed"/><small>Practice management &amp; RIS</small><span class="node-arrow" aria-hidden="true">↗</span></a>
+   <a class="medical-node medical-node-datahive" href="#datahive"><img src="assets/datahive.png" alt="DataHive"/><small>Imaging archive &amp; services</small><span class="node-arrow" aria-hidden="true">↗</span></a>
+   <a class="medical-node medical-node-meddream" href="#meddream"><strong>MedDream</strong><small>DICOM viewer &amp; PACS</small><span class="node-arrow" aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
+<div class="medical-section-links"><div class="container"><a href="#practice-management">Practice management</a><a href="#radiology">Radiology suite</a><a href="#solumed-ris">SoluMed RIS</a><a href="#meddream">MedDream</a><a href="#datahive">DataHive</a><a href="#medical-enquiry">Get in touch <span aria-hidden="true">↗</span></a></div></div>
+<section class="medical-overview" id="environments"><div class="container">
+ <div class="section-head reveal"><div class="chapter">Your healthcare environment</div><h2>Choose the solution that fits your practice.</h2><p>From a single consulting room to a multi-site radiology network, explore technology that addresses your day-to-day workflow.</p></div>
+ <div class="medical-options">
+  <article class="medical-option reveal"><div class="option-visual practice-visual" aria-hidden="true"><span></span><span></span><span></span><i></i><i></i><i></i><b></b></div><div class="option-body"><h3>General practice &amp; specialist care</h3><p>Connect appointments, patient records, clinical notes, billing and communication with SoluMed Web.</p><ul><li>GPs and specialist practices</li><li>Dental and multidisciplinary teams</li><li>Practice administration and clinical workflows</li></ul><a class="med-link" href="#practice-management">Explore practice management <span aria-hidden="true">↗</span></a></div></article>
+  <article class="medical-option reveal"><div class="option-visual image-visual" aria-hidden="true"><i></i><i></i><i></i><b></b><span></span><span></span><span></span></div><div class="option-body"><h3>Radiology &amp; medical imaging</h3><p>Build a modular radiology suite with information systems, PACS, DICOM archive and image viewing.</p><ul><li>Radiology practices and imaging departments</li><li>Cloud and on-premises imaging infrastructure</li><li>Reporting and teleradiology options</li></ul><a class="med-link" href="#radiology">Explore radiology solutions <span aria-hidden="true">↗</span></a></div></article>
+ </div>
+</div></section>
+<section class="medical-section" id="practice-management"><div class="container">
+ <div class="med-product-intro reveal"><div class="med-brand-block"><img src="assets/solumed.png" alt="SoluMed"/><span>Practice management software</span></div><div><div class="chapter">Primary care &amp; specialist practices</div><h2>SoluMed Web.<br><span class="med-gold">A smarter foundation for your practice.</span></h2><p>Explore a cloud-based practice management system (PMS) designed for South African medical practices. Bring reception, clinical documentation, billing and administration into a connected workflow.</p><div class="hero-actions"><a class="button primary" href="contact.html?topic=Healthcare+software&amp;interest=practice#contact">Request a practice demo</a><a class="button secondary" href="https://solumed.co.za/features" target="_blank" rel="noopener noreferrer">Product information ↗</a></div></div></div>
+ <div class="medical-capabilities">
+  <article class="med-cap reveal"><h3>Reception &amp; scheduling</h3><p>Manage diaries, patient registration, appointments and day-to-day front desk coordination.</p></article>
+  <article class="med-cap reveal"><h3>Patient records &amp; clinical notes</h3><p>Document consultations, patient histories and relevant clinical information using tools suited to your discipline.</p></article>
+  <article class="med-cap reveal"><h3>Billing &amp; medical aid claims</h3><p>Explore invoicing, electronic claims workflows, payment administration and financial reporting.</p></article>
+  <article class="med-cap reveal"><h3>Patient communication</h3><p>Support appointment reminders, recalls and follow-up communications within your practice workflow.</p></article>
+  <article class="med-cap reveal"><h3>Practice administration</h3><p>Coordinate users, roles, tasks and reporting around the needs of your team.</p></article>
+  <article class="med-cap reveal"><h3>Discipline-specific features</h3><p>Discuss configurations for general practitioners, dental practices, specialists and multidisciplinary settings.</p></article>
+ </div>
+ <div class="med-flow-wrap reveal">
+  <div class="med-flow-head"><div><div class="chapter">Patient journey</div><h3>One connected practice workflow.</h3></div><p>Explore how front desk, consultation and billing activities fit together.</p></div>
+  <div class="med-flow med-flow-four"><article><span class="med-flow-dot"></span><h4>Book</h4><p>Appointments and reception</p></article><article><span class="med-flow-dot"></span><h4>Consult</h4><p>Clinical notes and patient records</p></article><article><span class="med-flow-dot"></span><h4>Bill</h4><p>Claims, invoices and payments</p></article><article><span class="med-flow-dot"></span><h4>Follow up</h4><p>Reminders and ongoing communication</p></article></div>
+ </div>
+</div></section>
+<section class="medical-section medical-imaging" id="radiology"><div class="container">
+ <div class="section-head reveal"><div class="chapter">Radiology &amp; medical imaging</div><h2>From referral to report.<br><span class="med-gold">One connected workflow.</span></h2><p>Explore a flexible imaging technology suite covering RIS, PACS, archive, viewing and reporting. Discuss standalone components or a configuration tailored to your facility.</p><div class="hero-actions"><a class="button primary" href="contact.html?topic=Healthcare+software&amp;interest=radiology#contact">Discuss an imaging setup</a></div></div>
+ <div class="med-flow-wrap imaging-flow reveal">
+  <div class="med-flow-head"><div><div class="chapter">The imaging workflow</div><h3>Follow the technology from referral to report.</h3></div><p>Select a component to explore the relevant offering. Actual integration depends on your systems.</p></div>
+  <div class="med-flow med-flow-five"><a href="#solumed-ris"><span class="med-flow-dot"></span><span class="med-flow-tag">RIS</span><h4>Register &amp; schedule</h4><p>SoluMed Web RIS</p></a><a href="#meddream"><span class="med-flow-dot"></span><span class="med-flow-tag">PACS</span><h4>Acquire &amp; manage</h4><p>MedDream PACS</p></a><a href="#datahive"><span class="med-flow-dot"></span><span class="med-flow-tag">VNA</span><h4>Archive &amp; retrieve</h4><p>DataHive AWE Archive</p></a><a href="#meddream"><span class="med-flow-dot"></span><span class="med-flow-tag">VIEW</span><h4>Review images</h4><p>MedDream DICOM Viewer</p></a><a href="#datahive-services"><span class="med-flow-dot"></span><span class="med-flow-tag">REPORT</span><h4>Report &amp; share</h4><p>RIS and reporting services</p></a></div>
+ </div>
+ <div class="med-products">
+  <article class="med-product-row reveal" id="solumed-ris">
+   <div class="med-product-brand"><img src="assets/solumed.png" alt="SoluMed"/><span>Radiology information system</span></div>
+   <div><div class="chapter">Workflow management</div><h3>SoluMed Web RIS</h3><p>Manage radiology operations from appointment and patient registration through reporting and billing. Explore configurations supporting on-site and distributed radiology workflows.</p><ul class="med-feature-list"><li>Patient registration, scheduling and worklists</li><li>Radiology reporting and billing workflows</li><li>Integration with imaging and archive components, subject to configuration</li></ul><div class="med-product-actions"><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=ris#contact">Request a RIS demo ↗</a><a class="med-link subdued" href="https://solumedris.com/" target="_blank" rel="noopener noreferrer">Official product site ↗</a></div></div>
+  </article>
+  <article class="med-product-row reveal" id="meddream">
+   <div class="med-product-brand meddream-brand"><strong>MedDream</strong><span>Medical imaging software</span><div class="meddream-rings" aria-hidden="true"><i></i><i></i><i></i></div></div>
+   <div><div class="chapter">Diagnostic viewing &amp; PACS</div><h3>MedDream Suite</h3><p>Explore MedDream products available through DataHive. The browser-based DICOM Viewer supports image review and specialist visualisation tools. Combine it with a PACS server or integrate with compatible existing imaging systems.</p><ul class="med-feature-list"><li><b>DICOM Viewer</b> — web-based, zero-footprint imaging viewer</li><li><b>PACS Server</b> — DICOM image storage, routing and access</li><li><b>SendToPACS and VideoStation</b> — additional imaging workflow components</li><li>Viewing tools for modalities including CT, MRI, mammography and plain film, depending on configuration</li></ul><div class="med-product-actions"><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=meddream#contact">Request a MedDream demo ↗</a><a class="med-link subdued" href="https://meddream.com/products/meddream-dicom-viewer/" target="_blank" rel="noopener noreferrer">Official MedDream viewer ↗</a></div></div>
+  </article>
+  <article class="med-product-row reveal" id="datahive">
+   <div class="med-product-brand"><img src="assets/datahive.png" alt="DataHive"/><span>Medical imaging &amp; data</span></div>
+   <div><div class="chapter">Archive &amp; clinical data</div><h3>DataHive AWE Archive</h3><p>Explore a scalable vendor-neutral archive (VNA) for DICOM data across single-site and multi-site environments. DataHive offers cloud and on-premises deployment options that can be assessed against your infrastructure and data retention requirements.</p><ul class="med-feature-list"><li>Vendor-neutral DICOM storage and retrieval</li><li>Compatibility with DICOM-enabled modalities and PACS systems</li><li>Cloud and on-site options, including managed archival services</li></ul><div class="med-product-actions"><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=archive#contact">Discuss archival requirements ↗</a><a class="med-link subdued" href="https://datahive.co.za/" target="_blank" rel="noopener noreferrer">Visit DataHive ↗</a></div></div>
+  </article>
+ </div>
+</div></section>
+<section class="medical-section" id="datahive-services"><div class="container">
+ <div class="section-head reveal"><div class="chapter">Additional DataHive services</div><h2>Extend your imaging capabilities.</h2><p>Explore related services and specialist technology through Phaos and the appropriate provider teams.</p></div>
+ <div class="medical-service-trio">
+  <article class="med-cap med-extra reveal"><h3>Cloud DICOM archive</h3><p>Discuss managed cloud storage, long-term retention, recovery requirements and appropriate data residency for clinical imaging.</p><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=archive#contact">Discuss cloud storage ↗</a></article>
+  <article class="med-cap med-extra reveal"><h3>Teleradiology</h3><p>Explore reporting coverage, overflow and after-hours support. Clinical reporting is delivered by the relevant qualified radiology provider.</p><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=teleradiology#contact">Discuss reporting services ↗</a></article>
+  <article class="med-cap med-extra reveal"><h3>AI screening options</h3><p>Explore DataHive-supported AI tools for screening use cases, including tuberculosis and silicosis, subject to suitability and provider confirmation.</p><a class="med-link" href="contact.html?topic=Healthcare+software&amp;interest=screening#contact">Discuss screening options ↗</a></article>
+ </div>
+ <div class="medical-note reveal">Product capabilities, availability, integration, licensing, regulatory suitability and commercial terms are confirmed with the relevant providers before implementation. These solutions support healthcare professionals and should be assessed for the intended clinical environment.</div>
+</div></section>
+<section class="medical-implementation" id="medical-enquiry"><div class="container">
+ <div class="section-head reveal"><div class="chapter">Working with Phaos</div><h2>Start with your requirements.</h2><p>Whether you are setting up a practice, upgrading a radiology department or exploring a single software component, we can coordinate the appropriate discussion and demonstration.</p></div>
+ <div class="med-flow med-flow-four med-implementation-flow reveal"><article><span class="med-flow-dot"></span><h4>Discover</h4><p>Understand your clinical environment, team and existing systems.</p></article><article><span class="med-flow-dot"></span><h4>Scope</h4><p>Identify suitable components and integration needs.</p></article><article><span class="med-flow-dot"></span><h4>Demonstrate</h4><p>Coordinate relevant product demonstrations and proposals.</p></article><article><span class="med-flow-dot"></span><h4>Handover</h4><p>Agree responsibilities with the relevant delivery teams.</p></article></div>
+ <div class="medical-cta reveal"><div><h3>Let’s plan your healthcare technology.</h3><p>Tell us about your practice, facilities or current systems. Please avoid sharing patient-identifiable information.</p></div><a class="button primary" href="contact.html?topic=Healthcare+software&amp;interest=general#contact">Discuss your requirements ↗</a></div>
+</div></section>
+</main><footer class="site-footer"><div class="container"><div class="footer-layout"><a class="footer-logo" href="index.html"><img src="assets/Phaos%20Logo.png" alt="Phaos Consulting Group" loading="lazy"/></a><div class="footer-links" role="navigation" aria-label="Footer index"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="medical.html">Medical</a><a href="partners.html">Our Partners</a><a href="contact.html">Contact Us</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Phaos Consulting Group. All rights reserved.</span><span class="footer-meta"><span>South Africa</span><span class="footer-credit">Built by <a href="https://www.lunixsolutions.org/" target="_blank" rel="noopener noreferrer">Lunix Solutions</a></span></span></div></div></footer></body></html>
