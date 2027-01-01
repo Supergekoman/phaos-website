@@ -27,8 +27,10 @@ async function readLimited(request) {
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
 }
 export async function onRequest({request,env}) {
-  if (request.method !== 'POST') return fail(405,'method_not_allowed');
   const url = new URL(request.url);
+  // Only production custom domains may invoke the public enquiry backend.
+  if (!['phaosai.org', 'www.phaosai.org'].includes(url.hostname) || url.protocol !== 'https:') return fail(403,'invalid');
+  if (request.method !== 'POST') return fail(405,'method_not_allowed');
   if (request.headers.get('Origin') !== url.origin ||
       !/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '')) return fail(403,'invalid');
   let input;
@@ -57,3 +59,4 @@ export async function onRequest({request,env}) {
     return fail(503,'unavailable');
   }
 }
+
